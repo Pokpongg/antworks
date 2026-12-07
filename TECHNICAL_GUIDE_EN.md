@@ -4,7 +4,7 @@
 
 **Version studied:** V5.3 — Audio Recovery  
 **Source baseline:** commit d235eacbd47db42d9f6a39e9baded03ebb478393  
-**Scope:** game architecture, mathematical models, algorithms, numerical simulation, rendering, audio synthesis, persistence, testing and future improvements. This is a learning document, not a claim that every proposed feature is implemented.
+**Scope:** game architecture, mathematical models, algorithms, numerical simulation, rendering, audio synthesis, persistence, testing and future improvements. This is a learning document, not a claim that every proposed feature is implemented. Display equations are included as local SVG images for mobile compatibility. Their original LaTeX is available in [the equation reference](docs/equations/FORMULAS.md).
 
 ## Contents
 
@@ -66,7 +66,7 @@ Source: [initial state and grid helpers](https://github.com/Pokpongg/antworks/bl
 
 Let a voxel grid be
 
-$$V \in \{-1,0,1,2,3,4,5,6\}^{N\times N\times H}.$$
+![Equation 1: voxel-tensor](docs/equations/01-voxel-tensor.svg)
 
 Coordinates are zero-based: x and y are horizontal; z is vertical. Ground level is z = 0. The integer codes are -1 = empty, 0 = black, 1 = red, 2 = orange, 3 = blue, 4 = white, 5 = yellow, 6 = green.
 
@@ -79,9 +79,9 @@ const idx = (x, y, z) => (z * N + y) * N + x;
 
 The row-major index and inverse are
 
-$$i=x+Ny+N^2z,$$
+![Equation 2: flatten-index](docs/equations/02-flatten-index.svg)
 
-$$x=i\bmod N,\quad y=\lfloor i/N\rfloor\bmod N,\quad z=\lfloor i/N^2\rfloor.$$
+![Equation 3: inverse-index](docs/equations/03-inverse-index.svg)
 
 Example: for N = 5, coordinate (2, 3, 1) maps to index 42. In Python, an equivalent array shape would be (H, N, N), indexed as grid[z, y, x].
 
@@ -95,7 +95,7 @@ Source: [grid representation](https://github.com/Pokpongg/antworks/blob/d235eacb
 
 A useful reduced description of the logical state is
 
-$$S_t=(V_t,Q_t,A_t,\theta_t,L_t,m_t),$$
+![Equation 4: game-state](docs/equations/04-game-state.svg)
 
 where Q is the five reserve lanes, A the five active slots, θ the viewing angle, L the number of remaining voxels and m the game mode (play, pause, win, lose). An exact replay would additionally need tick, fractional time budget, timing and input events; the reduced representation is not a complete Markov state for the implementation.
 
@@ -109,11 +109,11 @@ This means a blue crate containing capacity to collect 12 cubes, with reference-
 
 Define B_c(V) as the number of surviving voxels of color c. Let R_c(Q) and A_c(A) count the unused collection capacity of that color in reserve and active slots. The generator establishes, and every legal move preserves,
 
-$$B_c(V_t)=R_c(Q_t)+A_c(A_t),\quad c=0,\ldots,6.$$
+![Equation 5: color-conservation](docs/equations/05-color-conservation.svg)
 
 Hence
 
-$$L_t=\sum_c B_c(V_t)=\sum_{p\in Q_t\cup A_t}p.n.$$
+![Equation 6: total-conservation](docs/equations/06-total-conservation.svg)
 
 Moving a crate changes its location, not capacity; collecting one cube subtracts one from both sides of the same color equation; gravity changes position but not counts. Undo restores an earlier matched set of values. These identities are powerful regression-test invariants. They are necessary, not sufficient, for solvability.
 
@@ -141,7 +141,7 @@ The seed for level ℓ is s(ℓ) = 6143 + 173ℓ. For a fixed source version, re
 
 The base color pattern is a spatially correlated field, not independent random noise. Let p be patch width (2 in Levels 1–2, otherwise 3), K the palette size and U a seeded integer offset in [0,K-1]. The palette index is
 
-$$j(x,y,z)=\left(\lfloor x/p\rfloor+2\lfloor y/p\rfloor+\lfloor z/p\rfloor+U\right)\bmod K.$$
+![Equation 7: color-field](docs/equations/07-color-field.svg)
 
 The actual color is palette[j]. With probability r, the algorithm replaces j with a uniformly sampled palette index (which may be the same as the old index). Consequently the probability of an actual change conditional on the base color is r(1-1/K), not r.
 
@@ -157,11 +157,11 @@ The collection rule is stricter than “any exposed block”: a target must lie 
 
 The direction toward the viewer in the horizontal plane is
 
-$$\mathbf d=(\sin\theta,\cos\theta).$$
+![Equation 8: camera-direction](docs/equations/08-camera-direction.svg)
 
 The possible face normals are (1,0), (-1,0), (0,1), (0,-1). A side is eligible if
 
-$$\mathbf n\cdot\mathbf d>10^{-6}.$$
+![Equation 9: dot-product](docs/equations/09-dot-product.svg)
 
 At θ = 45°, the +x and +y sides face the viewer. At 180°, only the -y side passes the numerical tolerance. The algorithm scans each row or column from the eligible outer edge and takes the first occupied ground cell.
 
@@ -171,7 +171,7 @@ Being first along a cardinal row is not enough at an oblique camera angle. clear
 
 Let t_x and t_y be the parameter distances to the next x and y grid boundaries. The increments after crossing a boundary are
 
-$$\Delta t_x=1/|d_x|,\qquad \Delta t_y=1/|d_y|.$$
+![Equation 10: dda-increments](docs/equations/10-dda-increments.svg)
 
 A near-zero component is treated as infinity. At each iteration the smaller of t_x and t_y determines which cell boundary is crossed; ties advance both axes. If an occupied ground cell is encountered, that ray is blocked. The face is accepted if at least one sampled ray exits the board without meeting an occupied cell.
 
@@ -230,7 +230,7 @@ Independent random sampling of crate colors/counts could produce a puzzle that i
 
 For each color, let C_c(V) be its accessible-cell set. The main greedy choice is
 
-$$c^*=\arg\max_c |C_c(V)|.$$
+![Equation 11: greedy-choice](docs/equations/11-greedy-choice.svg)
 
 Ties favor the smaller color code. On Levels 3–4 there is a 15% chance of choosing the second-ranked color when available; Levels 5+ use 30%. A crate's capacity is the number actually removed before reaching the cap or running out of accessible cubes of that color. Caps are 18, 24, 36, 48 and 60 for Levels 1, 2, 3, 4 and 5+ respectively. These are maxima, not mandatory counts.
 
@@ -294,21 +294,21 @@ Source: [choose](https://github.com/Pokpongg/antworks/blob/d235eacbd47db42d9f6a3
 
 requestAnimationFrame invokes frame(now) before a browser repaint. Frame rate is not fixed at 60 FPS. The implementation computes
 
-$$\Delta t=\min(0.05,(t_{\rm now}-t_{\rm prev})/1000)$$
+![Equation 12: delta-time](docs/equations/12-delta-time.svg)
 
 in seconds, using zero for the first normal frame. The cap limits catch-up work after a stall or app switch, at the cost of discarding excess elapsed real time. This is not a wall-clock simulation.
 
 With automatic rotation enabled and no drag:
 
-$$\theta_{t+1}=(\theta_t+\omega\Delta t)\bmod 2\pi,$$
+![Equation 13: rotation](docs/equations/13-rotation.svg)
 
 where ω = 0.55 rad/s for Levels 1–2 and 0.42 rad/s thereafter. Nominal rotation periods are about 11.4 and 15.0 seconds. Manual dragging pauses collection; after a substantial swipe, automatic rotation resumes after 1.8 seconds. The speed control does not multiply ω.
 
 A fractional accumulator schedules collection attempts:
 
-$$b\leftarrow b+\Delta t\cdot(30+\min(12,2\ell))\cdot s,$$
+![Equation 14: time-budget](docs/equations/14-time-budget.svg)
 
-$$k=\min(10,\lfloor b\rfloor),\qquad b\leftarrow b-k.$$
+![Equation 15: step-count](docs/equations/15-step-count.svg)
 
 s is the 1×, 2× or 4× speed setting. The engine calls step k times, but a step need not collect a cube. These are attempt rates, not guaranteed throughput. At Level 1, the nominal rate is 32 attempts/s at 1×; at Level 6 and above it is 42. Multiple steps share the current frame's angle.
 
@@ -324,23 +324,11 @@ Canvas is two-dimensional. ANTWORKS simulates 3D appearance using an orthographi
 
 For a centered horizontal coordinate (x-N/2, y-N/2) and vertical z, the rotation matrix is
 
-$$
-R_z(\theta)=\begin{bmatrix}
-\cos\theta&-\sin\theta&0\\
-\sin\theta&\cos\theta&0\\
-0&0&1
-\end{bmatrix}.
-$$
+![Equation 16: rotation-matrix](docs/equations/16-rotation-matrix.svg)
 
 The screen position is
 
-$$
-\begin{bmatrix}u\\v\end{bmatrix}
-=s\begin{bmatrix}1&0&0\\0&0.43&-0.88\end{bmatrix}
-R_z(\theta)
-\begin{bmatrix}x-N/2\\y-N/2\\z\end{bmatrix}
-+\begin{bmatrix}b_x\\b_y\end{bmatrix}.
-$$
+![Equation 17: projection-matrix](docs/equations/17-projection-matrix.svg)
 
 Here s scales the world to fit the stage. Canvas y increases downward, so a positive z moves the cube upward on screen. The 0.43 and 0.88 factors are tuned visual proportions, not a physically calibrated camera. This is not a fixed-angle isometric engine.
 
@@ -348,7 +336,7 @@ Here s scales the world to fit the stage. Canvas y increases downward, so a posi
 
 For each occupied voxel, the renderer checks the neighboring cell in the camera-facing x and y directions and above. An exposed face becomes a quadrilateral by projecting its four vertices. Faces are sorted by an approximate depth key:
 
-$$D(x,y,z)=0.88(x\sin\theta+y\cos\theta)+0.43z.$$
+![Equation 18: depth-key](docs/equations/18-depth-key.svg)
 
 Small face-dependent offsets break up layer ordering. Drawing from smaller to larger key imitates occlusion (Painter's Algorithm). This is not a per-pixel depth buffer; pathological overlap can occur.
 
@@ -368,11 +356,11 @@ The ant's visual progress is u = min(1,t/d), where d is randomly selected betwee
 
 Linear interpolation is
 
-$$\operatorname{lerp}(a,b,q)=a+(b-a)q.$$
+![Equation 19: lerp](docs/equations/19-lerp.svg)
 
 The outward phase uses q = u/0.48 and the return phase uses q = (u-0.64)/0.36. A sinusoidal bob makes motion less mechanical. The ant's facing direction comes from atan2 of a small forward difference along the path. For leg index k, visual leg movement includes
 
-$$w_k(t)=1.8\sin(38t+1.9k).$$
+![Equation 20: leg-motion](docs/equations/20-leg-motion.svg)
 
 The target's screen position is recalculated as the world rotates. Falling blocks likewise interpolate between their recorded start and destination heights. At most 140 ant animation objects and 120 falling-block objects are retained by the collection code.
 
@@ -388,11 +376,11 @@ The music is a procedural playback of an authored 8-bar, 64-step note sequence, 
 
 A MIDI note n maps to equal-tempered frequency
 
-$$f(n)=440\,2^{(n-69)/12}\ \mathrm{Hz}.$$
+![Equation 21: midi-frequency](docs/equations/21-midi-frequency.svg)
 
 For example, n = 69 is A4 = 440 Hz and n = 72 is C5 ≈ 523.25 Hz. Each note is synthesized by a sine or triangle oscillator and shaped by a gain envelope. A simplified sine component is
 
-$$x(t)=g(t)\sin(2\pi f t).$$
+![Equation 22: sound-wave](docs/equations/22-sound-wave.svg)
 
 The actual envelope uses an 18 ms linear attack and exponential decay to a positive floor of 0.0001; exponential ramps cannot target zero. Notes connect to a shared music gain bus (nominal gain 0.13), then the destination. SFX connect separately to the destination and have independent controls.
 
@@ -526,7 +514,7 @@ The game is a small deterministic-structure numerical simulation with stochastic
 
 Define an action as choosing a legal reserve lane or waiting/rotating. A cost could combine elapsed simulation time, selections, blocked slots and undo count. A finite-horizon Bellman equation is
 
-$$J_t(S)=\min_{a\in\mathcal U(S)}\{c(S,a)+J_{t+1}(T(S,a))\}.$$
+![Equation 23: bellman](docs/equations/23-bellman.svg)
 
 A full state including camera timing and scheduling is very large; exact dynamic programming is infeasible for large grids without abstraction. Beam search or Monte Carlo Tree Search with time-discretized actions, state hashing and a bounded rollout budget may provide better hints. A* requires a suitable state representation and admissible heuristic if optimality is claimed. The current hint implements none of these searches.
 
@@ -536,7 +524,7 @@ For a seeded level, define metrics such as packet count, accessible color divers
 
 A logistic model could estimate the probability of success:
 
-$$\Pr(\mathrm{win}\mid X)=\sigma(\beta_0+X^\top\beta),\qquad\sigma(z)=\frac{1}{1+e^{-z}}.$$
+![Equation 24: logistic](docs/equations/24-logistic.svg)
 
 Candidate features: cube count, colors, noise level, patch width and queue fragmentation. Such a fitted model requires actual simulated or user-consented play data, out-of-sample evaluation, and a definition of the player policy. No fitted model or telemetry is present today.
 
