@@ -2,7 +2,7 @@
 *{box-sizing:border-box} :root{font-family:ui-rounded,'Arial Rounded MT Bold',system-ui,sans-serif;color:#392b26;font-weight:800}body{margin:0;background:#e8b882;overscroll-behavior:none;min-height:100dvh}button{font:inherit;cursor:pointer;border:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation}button:focus-visible{outline:3px solid #007dba;outline-offset:3px}.game{width:min(100%,560px);height:100dvh;min-height:570px;max-height:1000px;margin:auto;display:flex;flex-direction:column;position:relative;overflow:hidden;background:radial-gradient(ellipse at 40% 36%,#ffe3b6 0%,#ffd29d 56%,#efb77e 100%);box-shadow:0 0 65px #915b3b33;padding: max(8px,env(safe-area-inset-top)) 12px max(9px,env(safe-area-inset-bottom))}.top{display:flex;justify-content:space-between;align-items:center;gap:8px;z-index:2}.brand{font-size:clamp(21px,5.5vw,32px);line-height:.86;font-weight:1000;letter-spacing:-1.7px;color:#1877b9;text-shadow:0 2px #fff,0 4px #12527944;transform:rotate(-3deg)}.brand b{color:#ee8a16;text-shadow:0 2px white,0 4px #a05a2944}.sub{font-size:10px;letter-spacing:2px;color:#97683f;margin-top:8px}.actions{display:flex;gap:4px}.actions .small{padding:8px 7px;font-size:11px}.actions .small[aria-pressed="false"]{opacity:.55}@media(max-width:360px){.actions{gap:3px}.actions .small{padding:7px 5px;font-size:10px}}.small{background:#fff6e4;border:1px solid #d7a77b;border-bottom:3px solid #bd8c62;border-radius:12px;padding:9px 11px;color:#60442d;font-size:13px;white-space:nowrap}.small:active{transform:translateY(2px);border-bottom-width:1px}.stats{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:11px;color:#815b3c}.level{white-space:nowrap;background:#fff2dc;border-radius:20px;padding:5px 9px}.track{flex:1;background:#c18b6040;height:10px;border-radius:20px;overflow:hidden;box-shadow:inset 0 1px 3px #9a6b4b40}.fill{height:100%;background:linear-gradient(90deg,#5bb54a,#a9de55);border-radius:20px;transition:width .2s}.stage{flex:1;min-height:180px;position:relative;touch-action:none;overflow:hidden}canvas{display:block;width:100%;height:100%;touch-action:none}.stage-note{position:absolute;top:5px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:650;letter-spacing:.3px;color:#9b6a44;white-space:nowrap;pointer-events:none}.toast{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);white-space:nowrap;max-width:100%;font-size:11px;color:#82532d;background:#fff2d9df;border-radius:20px;padding:5px 10px;pointer-events:none;opacity:0;transition:opacity .2s}.toast.show{opacity:1}.board{z-index:2;flex:none}.labelrow{display:flex;justify-content:space-between;align-items:center;font-size:10px;letter-spacing:1.5px;color:#936641;margin:5px 2px 6px}.labelrow span:last-child{letter-spacing:0;font-weight:650}.slots,.queue{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}.slots{margin-bottom:8px}.slot{height:clamp(39px,7.2dvh,66px);background:#b87b4b30;border:1px solid #ba83554a;border-radius:12px;box-shadow:inset 0 3px 5px #995e3925;position:relative;display:flex;align-items:center;justify-content:center;color:#a4724c;font-size:21px}.tile{--c:#20212a;--d:#11121b;position:relative;display:flex;justify-content:center;align-items:center;color:white;background:linear-gradient(160deg, #ffffff28,transparent 45%),var(--c);border-radius:12px;border:1px solid #ffffff70;box-shadow:inset 0 -7px 0 var(--d),0 3px 0 #a36c4655,0 4px 0 #ffffff70;font-size:clamp(21px,5vw,33px);font-weight:1000;line-height:1;text-shadow:1px 1px 0 #221b24,-1px -1px 0 #221b24,1px -1px 0 #221b24,-1px 1px 0 #221b24;min-width:0;width:100%;height:100%;padding-bottom:7px}.tile[data-color="white"],.tile[data-color="yellow"]{color:#fff}.tile small{position:absolute;bottom:8px;right:7px;font-size:8px;text-shadow:none;color:#ffffffc9}.tile.blocked{opacity:.76;filter:saturate(.8) brightness(.9);box-shadow:inset 0 -5px 0 var(--d)}.tile.ready{outline:2px solid #fff4db;outline-offset:1px}.tile.ready:active{transform:translateY(3px)}.tile.hint{animation:hint .75s infinite alternate;outline:3px solid #fff}.tile.stalled{opacity:.8}.queue{grid-template-rows:repeat(3,clamp(31px,6dvh,55px));gap:8px 9px}.queue .tile{font-size:clamp(19px,4.7vw,29px)}.queue .empty{opacity:.25;border:1px dashed #ae7d55;border-radius:10px}.bottom{display:flex;align-items:center;justify-content:space-between;margin-top:10px;gap:8px}.bottom .small{flex:1;font-size:12px;padding:8px 5px}.modal{position:absolute;inset:0;z-index:10;background:#40251565;display:flex;align-items:center;justify-content:center;padding:24px;backdrop-filter:blur(5px)}.modal[hidden]{display:none}.panel{width:100%;max-width:345px;text-align:center;border:2px solid white;border-radius:24px;padding:24px 20px;background:#fff1d9;box-shadow:0 14px 45px #51341d55}.panel h1{font-size:30px;margin:4px 0 10px;letter-spacing:-1px}.panel p{font-size:14px;font-weight:600;line-height:1.5;color:#805c43}.primary{width:100%;padding:13px;background:#69b447;color:white;border-radius:13px;box-shadow:0 4px #398538;margin:10px 0 2px}.panel .secondary{margin-top:12px;background:transparent;color:#805c43;font-size:13px;padding:6px}.emoji{font-size:48px}.foot{text-align:center;color:#a67450;font-size:9px;font-weight:600;margin-top:8px;letter-spacing:.7px}@keyframes hint{to{box-shadow:0 0 14px 5px #fff9c0;transform:translateY(-2px)}}@media(min-width:800px) and (min-height:650px){body{display:grid;place-items:center;background:radial-gradient(ellipse,#ffdfb2,#d3a477)}.game{height: min(96dvh,950px);border-radius:24px;border:2px solid #fff2dc;padding:14px 18px 12px}}@media(max-height:650px){.sub,.foot{display:none}.stats{margin-top:7px}.bottom{margin-top:7px}.labelrow{margin:2px 2px 4px}.slots{margin-bottom:5px}.game{padding-top:6px}.small{padding:6px 8px}}
 
 .level{border:1px solid #d7a77b;color:#815b3c;font-size:11px;cursor:pointer}.level:active{transform:translateY(1px)}.level-panel{max-height:88%;display:flex;flex-direction:column;min-height:0}.level-panel h1{margin:2px 0 6px}.level-panel p{margin:4px 0 12px}.level-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;overflow-y:auto;min-height:0;max-height:46dvh;padding:4px;overscroll-behavior:contain;touch-action:pan-y}.level-choice{background:#fffdf3;border:1px solid #d7a77b;border-bottom:3px solid #bd8c62;border-radius:12px;padding:10px 3px;color:#60442d;font-size:17px;line-height:1.25;min-height:58px}.level-choice small{display:block;font-size:9px;font-weight:700;margin-top:3px}.level-choice.cleared{background:#e7f4d7;color:#397c30;border-color:#a0c48e}.level-choice.current{outline:2px solid #1685cb;outline-offset:1px}.level-choice:disabled{opacity:.46;background:#dcc5aa;cursor:default}.level-panel .primary{flex:none}.level-panel .secondary{flex:none}
-</style></head><body><main class="game"><header class="top"><div><div class="brand">ANT<b>WORKS</b></div><div class="sub">VOXEL PUZZLE</div></div><div class="actions"><button class="small" id="sound" aria-label="Toggle sound effects" aria-pressed="true" title="Sound effects">SFX</button><button class="small" id="music" aria-label="Toggle music" aria-pressed="true" title="Background music">♫</button><button class="small" id="speed">▶ ×1</button><button class="small" id="rotate" aria-label="Pause auto rotation" aria-pressed="true" title="Toggle auto rotation">⟳</button><button class="small" id="help" aria-label="How to play">?</button></div></header><div class="stats"><button type="button" class="level" id="level" aria-label="Choose unlocked level" title="Select level">LEVEL 1 ▾</button><div class="track"><div class="fill" id="fill"></div></div><span id="progress">0%</span></div><section class="stage" id="stage"><canvas id="canvas" aria-label="Rotating block sculpture"></canvas><div class="stage-note">AUTO-ROTATE · SWIPE TO STEER · DOUBLE TAP TO PAUSE</div><div class="toast" id="toast"></div></section><section class="board"><div class="labelrow"><span>ACTIVE COLONIES</span><span id="slotInfo">0 / 5 slots</span></div><div class="slots" id="slots"></div><div class="labelrow"><span>ANT RESERVE</span><span>Tap an outlined crate</span></div><div class="queue" id="queue"></div><div class="bottom"><button class="small" id="undo">↶ Undo</button><button class="small" id="hint">✦ Hint</button><button class="small" id="restart">↻ Restart</button></div><div class="foot">ANTWORKS • V5.2 · LEVEL SELECT</div></section><div class="modal" id="modal" hidden><div class="panel"><div class="emoji" id="modalIcon">🐜</div><h1 id="modalTitle"></h1><p id="modalText"></p><button class="primary" id="modalPrimary"></button><button class="secondary" id="modalSecondary"></button></div></div><div class="modal" id="levelModal" hidden><div class="panel level-panel"><h1>Choose level</h1><p id="levelSummary"></p><div class="level-grid" id="levelGrid"></div><button type="button" class="primary" id="levelContinue">Keep playing</button></div></div></main><script>
+</style></head><body><main class="game"><header class="top"><div><div class="brand">ANT<b>WORKS</b></div><div class="sub">VOXEL PUZZLE</div></div><div class="actions"><button class="small" id="sound" aria-label="Toggle sound effects" aria-pressed="true" title="Sound effects">SFX</button><button class="small" id="music" aria-label="Toggle music" aria-pressed="true" title="Background music">♫</button><button class="small" id="speed">▶ ×1</button><button class="small" id="rotate" aria-label="Pause auto rotation" aria-pressed="true" title="Toggle auto rotation">⟳</button><button class="small" id="help" aria-label="How to play">?</button></div></header><div class="stats"><button type="button" class="level" id="level" aria-label="Choose unlocked level" title="Select level">LEVEL 1 ▾</button><div class="track"><div class="fill" id="fill"></div></div><span id="progress">0%</span></div><section class="stage" id="stage"><canvas id="canvas" aria-label="Rotating block sculpture"></canvas><div class="stage-note">AUTO-ROTATE · SWIPE TO STEER · DOUBLE TAP TO PAUSE</div><div class="toast" id="toast"></div></section><section class="board"><div class="labelrow"><span>ACTIVE COLONIES</span><span id="slotInfo">0 / 5 slots</span></div><div class="slots" id="slots"></div><div class="labelrow"><span>ANT RESERVE</span><span>Tap an outlined crate</span></div><div class="queue" id="queue"></div><div class="bottom"><button class="small" id="undo">↶ Undo</button><button class="small" id="hint">✦ Hint</button><button class="small" id="restart">↻ Restart</button></div><div class="foot">ANTWORKS • V5.3 · AUDIO RECOVERY</div></section><div class="modal" id="modal" hidden><div class="panel"><div class="emoji" id="modalIcon">🐜</div><h1 id="modalTitle"></h1><p id="modalText"></p><button class="primary" id="modalPrimary"></button><button class="secondary" id="modalSecondary"></button></div></div><div class="modal" id="levelModal" hidden><div class="panel level-panel"><h1>Choose level</h1><p id="levelSummary"></p><div class="level-grid" id="levelGrid"></div><button type="button" class="primary" id="levelContinue">Keep playing</button></div></div></main><script>
 'use strict';
 const $=id=>document.getElementById(id), canvas=$('canvas'),ctx=canvas.getContext('2d'),stage=$('stage');
 const colors=[{name:'black',hex:'#252935',dark:'#11141f',rgb:[38,42,55]},{name:'red',hex:'#fa303b',dark:'#b71120',rgb:[244,39,51]},{name:'orange',hex:'#ff8b17',dark:'#c65508',rgb:[255,133,20]},{name:'blue',hex:'#158ef7',dark:'#0862b7',rgb:[24,140,246]},{name:'white',hex:'#fafbff',dark:'#b8c2d0',rgb:[247,248,253]},{name:'yellow',hex:'#f5da13',dark:'#c2a400',rgb:[248,223,19]},{name:'green',hex:'#21df55',dark:'#109b36',rgb:[29,217,79]}];
@@ -144,17 +144,76 @@ function hint(){
 }
 // Original, procedural background music; no external audio files.
 let music=true,musicBus=null,musicNext=0,musicBeat=0;
+let audioNeedsGesture=false,audioFault=false,audioRetryAt=0;
+try{music=localStorage.getItem('antworks-music')!=='off';sound=localStorage.getItem('antworks-sfx')!=='off';}catch(e){}
+function audioButtons(){
+ $('music').textContent=music?'♫':'♪̸';$('music').setAttribute('aria-pressed',String(music));
+ $('sound').textContent='SFX';$('sound').setAttribute('aria-pressed',String(sound));
+}
+function saveAudioSettings(){try{localStorage.setItem('antworks-music',music?'on':'off');localStorage.setItem('antworks-sfx',sound?'on':'off');}catch(e){}}
+function syncMusicGain(){
+ if(musicBus&&ac&&ac.state!=='closed')musicBus.gain.setTargetAtTime(music&&!document.hidden&&!audioFault?.13:0,ac.currentTime,.035);
+}
+function resetAudio(){
+ const old=ac;
+ if(musicBus){try{musicBus.disconnect();}catch(e){}}
+ ac=null;musicBus=null;musicNext=0;audioRetryAt=0;audioFault=false;
+ if(old&&old.state!=='closed'){try{old.close().catch(()=>{});}catch(e){}}
+}
+function onAudioError(){
+ audioFault=true;audioNeedsGesture=true;
+ try{syncMusicGain();}catch(e){}
+}
+
 const musicChords=[[60,64,67],[57,60,64],[65,69,72],[67,71,74],[60,64,67],[64,67,71],[65,69,72],[67,71,74]];
 const musicMelody=[[72,76,79,76,74,72,67,72],[69,72,76,72,71,69,64,69],[72,77,81,77,76,74,72,69],[74,79,83,79,77,74,71,67],[72,76,79,81,79,76,74,72],[71,76,79,76,74,71,67,71],[72,77,81,84,81,77,76,72],[74,79,77,74,71,74,67,72]];
-function initMusic(){
+// On mobile Safari an app switch can leave Web Audio suspended,
+ // interrupted, or apparently running but no longer audible.
+function initMusic(gesture=false){
+ if(document.hidden||(!music&&!sound))return;
  try{
-  if(!music&&!sound)return;
   const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;
-  ac=ac||new Audio();
-  if(!musicBus){musicBus=ac.createGain();musicBus.gain.value=music?.13:0;musicBus.connect(ac.destination);}
-  if(ac.state==='suspended')ac.resume().catch(()=>{});
- }catch(e){}
+  if(gesture&&(audioNeedsGesture||audioFault||(ac&&ac.state==='closed'))){resetAudio();audioNeedsGesture=false;}
+  if(ac&&ac.state==='closed'){resetAudio();}
+  if(!ac){
+   ac=new Audio();const current=ac;
+   musicBus=ac.createGain();musicBus.gain.value=music?.13:0;musicBus.connect(ac.destination);
+   ac.onstatechange=()=>{
+    if(ac!==current)return;
+    if(current.state==='running'){musicNext=0;audioRetryAt=0;try{syncMusicGain();}catch(e){onAudioError();}}
+    else if(current.state==='interrupted'||current.state==='closed'){audioNeedsGesture=true;}
+   };
+  }
+  if(audioFault)return;
+  syncMusicGain();
+  if(ac.state!=='running'){
+   const now=performance.now();
+   if(!gesture&&now<audioRetryAt)return;
+   audioRetryAt=now+1200;
+   const current=ac;
+   current.resume().then(()=>{if(ac===current&&current.state==='running'){musicNext=0;try{syncMusicGain();}catch(e){onAudioError();}}}).catch(()=>{if(ac===current)audioNeedsGesture=true;});
+  }
+ }catch(e){onAudioError();}
 }
+function audioBackground(){
+ if(!ac)return;
+ audioNeedsGesture=true;musicNext=0;
+ try{syncMusicGain();}catch(e){}
+}
+function audioForeground(){
+ if(document.hidden||!ac)return;
+ musicNext=0;audioRetryAt=0;
+ initMusic(false);
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)audioBackground();else audioForeground();});
+window.addEventListener('pagehide',audioBackground);
+window.addEventListener('pageshow',audioForeground);
+window.addEventListener('focus',audioForeground);
+function audioGesture(){initMusic(true);}
+document.addEventListener('pointerup',audioGesture,{passive:true,capture:true});
+document.addEventListener('touchend',audioGesture,{passive:true,capture:true});
+document.addEventListener('keydown',audioGesture,true);
+document.addEventListener('click',audioGesture,true);
 function musicNote(midi,t,d,vol,type='sine'){
  if(!ac||!musicBus)return;
  let o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=440*Math.pow(2,(midi-69)/12);
@@ -162,7 +221,7 @@ function musicNote(midi,t,d,vol,type='sine'){
  o.connect(g);g.connect(musicBus);o.start(t);o.stop(t+d+.02);
 }
 function musicFrame(){
- if(!music||!ac||ac.state!=='running'||!musicBus)return;
+ if(document.hidden||!music||!ac||audioFault||ac.state!=='running'||!musicBus)return;
  if(musicNext<ac.currentTime)musicNext=ac.currentTime+.06;
  const unit=.32;
  while(musicNext<ac.currentTime+.18){
@@ -175,15 +234,13 @@ function musicFrame(){
  }
 }
 function toggleMusic(){
- music=!music;let b=$('music');b.textContent=music?'♫':'♪̸';b.setAttribute('aria-pressed',String(music));
- if(music)initMusic();
- if(musicBus&&ac){musicBus.gain.setTargetAtTime(music?.13:0,ac.currentTime,.06);if(music)musicNext=0;}
+ music=!music;audioButtons();saveAudioSettings();
+ if(music){initMusic(true);musicNext=0;}
+ try{syncMusicGain();}catch(e){onAudioError();}
  say(music?'Music on':'Music off');
 }
-$('music').onclick=toggleMusic;
-document.addEventListener('pointerdown',initMusic,{passive:true});
-document.addEventListener('keydown',initMusic);document.addEventListener('click',initMusic,{passive:true});
-function tone(f,d=.06){if(!sound)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();let o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(f,ac.currentTime);o.frequency.exponentialRampToValueAtTime(f*.75,ac.currentTime+d);g.gain.setValueAtTime(.035,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d);}catch(e){}}
+$('music').onclick=toggleMusic;audioButtons();
+function tone(f,d=.06){if(!sound||document.hidden)return;try{if(!ac||ac.state!=='running')initMusic(false);if(!ac||audioFault||ac.state!=='running')return;let o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(f,ac.currentTime);o.frequency.exponentialRampToValueAtTime(f*.75,ac.currentTime+d);g.gain.setValueAtTime(.035,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d);}catch(e){}}
 function step(){if(mode!=='play'||drag)return;let b=candidates(vox,angle);let active=slots.map((p,i)=>({p,i})).filter(o=>o.p&&b[o.p.c].length);if(!active.length){if(left===0){unlockNext();mode='win';setTimeout(()=>{if(mode==='win')show('win')},550);}else if((slots.every(Boolean)||lanes.every(l=>!l.length))&&!slots.some(p=>p&&candidates(vox)[p.c].length)){mode='lose';setTimeout(()=>{if(mode==='lose')show('lose')},450);}return;}let o=active[tick++%active.length],p=o.p,i=b[p.c][0];vox[i]=-1;left--;p.n--;let [x,y,z]=unpack(i);applyGravity(vox,drops);ants.push({x,y,z,c:p.c,t:0,d:1.18+Math.random()*.32,wig:(Math.random()-.5)*.9});if(ants.length>140)ants.shift();if(drops.length>120)drops=drops.slice(-120);if(p.n===0){slots[o.i]=null;tone(730,.08);}if(left===0){unlockNext();mode='win';setTimeout(()=>{if(mode==='win')show('win')},550);}dirty=true;}
 function show(type){let config={win:['🏆','Colony complete!','Every block has been collected. A bigger sculpture awaits.',level>=100?'Replay level':'Next level','Replay level'],lose:['🐜','Colony jam!','Your active colonies cannot collect any front bottom block, even if you rotate the sculpture. Undo the last move or try the level again.','Undo last move','Restart level'],help:['🐜','How to play','Tap the LEVEL button to replay unlocked stages. Start with a small three-color puzzle and work up to larger sculptures. Tap an outlined crate to move it into one of five active slots. Ants can ONLY collect front-facing, unblocked ground-level blocks. The sculpture rotates automatically to reveal its other sides. Swipe to steer; double tap or use the rotation button to pause or resume. Higher or hidden blocks cannot be collected. When a bottom block is taken, the column above drops down. Empty a crate to free a slot. Avoid filling all five slots with colors that are blocked. Swipe to rotate the sculpture; Hint suggests a move.','Let’s play',''],restart:['↻','Restart level?','This resets the sculpture and all crates in the current level.','Restart','Keep playing']}[type];$('modalIcon').textContent=config[0];$('modalTitle').textContent=config[1];$('modalText').textContent=config[2];$('modalPrimary').textContent=config[3];$('modalSecondary').textContent=config[4];$('modalSecondary').hidden=!config[4];$('modal').hidden=false;$('modalPrimary').onclick=()=>{if(type==='win')init(Math.min(100,level+1));else if(type==='lose')undo();else if(type==='restart')init(level);else {$('modal').hidden=true;mode='play';}};$('modalSecondary').onclick=()=>{if(type==='win'||type==='lose')init(level);else {$('modal').hidden=true;mode='play';}};}
 function resize(){let r=stage.getBoundingClientRect();W=r.width;T=r.height;let d=Math.min(devicePixelRatio||1,1.7);canvas.width=Math.round(W*d);canvas.height=Math.round(T*d);ctx.setTransform(d,0,0,d,0,0);}new ResizeObserver(resize).observe(stage);resize();
@@ -201,6 +258,6 @@ let fx=sn>=0?1:0,fy=cs>=0?3:2,faces=[];for(let z=0;z<H;z++)for(let y=0;y<N;y++)f
 for(let d of drops){if(d.t<d.d){let tt=Math.min(1,d.t/d.d),zz=lerp(d.from,d.to,tt);drawDrop(d.x,d.y,zz,d.c);}}
 for(let a of ants){let m=antMotion(a,now);ant(m.x,m.y,a.c,m.rot,m.carry,now/1000+a.t,.78*Math.min(1.2,scale/12));}
 if(left>0){let active=slots.filter(Boolean);for(let j=0;j<Math.min(Math.max(3,active.length*2),10);j++){let c=(active[j%Math.max(1,active.length)]?.c ?? ((j+level)%6)+1);let t=(now*.00055+j*.173)%1;let ring=20+j*5.5;let x=holeX+Math.cos(t*6.283+j)*ring*1.15;let y=holeY-3+Math.sin(t*6.283+j*1.9)*2.2-j*.45;let rot=Math.atan2(Math.cos(t*6.283+j*1.9)*2.2,-Math.sin(t*6.283+j)*ring*1.15);ant(x,y,c,rot,false,now/1000+j,.58);}}}
-let budget=0,uiTime=0;function frame(now){let dt=Math.min(.05,(now-(last||now))/1000);last=now;if(mode==='play'&&auto&&!drag&&now>=resumeAt){angle=(angle+dt*(level<=2?.55:.42))%(Math.PI*2);dirty=true;}if(mode==='play'&&!drag){let any=slots.some(Boolean);if(any){budget+=dt*(30+Math.min(12,level*2))*speed;let iterations=Math.min(10,Math.floor(budget));budget-=iterations;for(let i=0;i<iterations;i++)step();}else budget=0;}ants.forEach(a=>a.t+=dt*speed);ants=ants.filter(a=>a.t<a.d);drops.forEach(d=>d.t+=dt*speed);drops=drops.filter(d=>d.t<d.d);if(dirty&&now-uiTime>90){renderUI();uiTime=now;}if(toastUntil&&now>toastUntil){$('toast').classList.remove('show');toastUntil=0;}try{musicFrame();}catch(e){if(musicBus&&ac){try{musicBus.gain.value=0;}catch(_){} }music=false;$('music').setAttribute('aria-pressed','false');$('music').textContent='♪̸';}draw(now);requestAnimationFrame(frame);}
-function toggleRotation(){auto=!auto;resumeAt=0;const b=$('rotate');b.textContent=auto?'⟳':'Ⅱ';b.setAttribute('aria-pressed',String(auto));b.setAttribute('aria-label',auto?'Pause auto rotation':'Start auto rotation');say(auto?'Auto-rotate on':'Auto-rotate paused');} $('rotate').onclick=toggleRotation;canvas.addEventListener('pointerdown',e=>{drag=true;dragDistance=0;px=e.clientX;canvas.setPointerCapture(e.pointerId);});canvas.addEventListener('pointermove',e=>{if(drag){let delta=e.clientX-px;dragDistance+=Math.abs(delta);angle+=delta*.012;px=e.clientX;dirty=true;}});canvas.addEventListener('pointerup',()=>{drag=false;dirty=true;let t=performance.now();if(dragDistance>6){resumeAt=t+1800;lastTap=0;}else if(lastTap&&t-lastTap<300){toggleRotation();lastTap=0;}else lastTap=t;});canvas.addEventListener('pointercancel',()=>{drag=false;resumeAt=performance.now()+1800;lastTap=0;});$('speed').onclick=()=>{speed=speed===1?2:speed===2?4:1;$('speed').textContent='▶ ×'+speed;};$('sound').onclick=()=>{sound=!sound;$('sound').textContent=sound?'SFX':'SFX';$('sound').setAttribute('aria-pressed',String(sound));if(sound)tone(600);};$('hint').onclick=hint;$('undo').onclick=undo;$('restart').onclick=()=>{mode='pause';show('restart');};$('help').onclick=()=>{mode='pause';show('help');};init(readProgress());requestAnimationFrame(frame);
+let budget=0,uiTime=0;function frame(now){let dt=Math.min(.05,(now-(last||now))/1000);last=now;if(mode==='play'&&auto&&!drag&&now>=resumeAt){angle=(angle+dt*(level<=2?.55:.42))%(Math.PI*2);dirty=true;}if(mode==='play'&&!drag){let any=slots.some(Boolean);if(any){budget+=dt*(30+Math.min(12,level*2))*speed;let iterations=Math.min(10,Math.floor(budget));budget-=iterations;for(let i=0;i<iterations;i++)step();}else budget=0;}ants.forEach(a=>a.t+=dt*speed);ants=ants.filter(a=>a.t<a.d);drops.forEach(d=>d.t+=dt*speed);drops=drops.filter(d=>d.t<d.d);if(dirty&&now-uiTime>90){renderUI();uiTime=now;}if(toastUntil&&now>toastUntil){$('toast').classList.remove('show');toastUntil=0;}try{if(ac&&!document.hidden&&!audioFault&&ac.state!=='running'&&(music||sound))initMusic(false);musicFrame();}catch(e){onAudioError();}draw(now);requestAnimationFrame(frame);}
+function toggleRotation(){auto=!auto;resumeAt=0;const b=$('rotate');b.textContent=auto?'⟳':'Ⅱ';b.setAttribute('aria-pressed',String(auto));b.setAttribute('aria-label',auto?'Pause auto rotation':'Start auto rotation');say(auto?'Auto-rotate on':'Auto-rotate paused');} $('rotate').onclick=toggleRotation;canvas.addEventListener('pointerdown',e=>{drag=true;dragDistance=0;px=e.clientX;canvas.setPointerCapture(e.pointerId);});canvas.addEventListener('pointermove',e=>{if(drag){let delta=e.clientX-px;dragDistance+=Math.abs(delta);angle+=delta*.012;px=e.clientX;dirty=true;}});canvas.addEventListener('pointerup',()=>{drag=false;dirty=true;let t=performance.now();if(dragDistance>6){resumeAt=t+1800;lastTap=0;}else if(lastTap&&t-lastTap<300){toggleRotation();lastTap=0;}else lastTap=t;});canvas.addEventListener('pointercancel',()=>{drag=false;resumeAt=performance.now()+1800;lastTap=0;});$('speed').onclick=()=>{speed=speed===1?2:speed===2?4:1;$('speed').textContent='▶ ×'+speed;};$('sound').onclick=()=>{sound=!sound;audioButtons();saveAudioSettings();if(sound){initMusic(true);tone(600);}};$('hint').onclick=hint;$('undo').onclick=undo;$('restart').onclick=()=>{mode='pause';show('restart');};$('help').onclick=()=>{mode='pause';show('help');};init(readProgress());requestAnimationFrame(frame);
 </script></body></html>
